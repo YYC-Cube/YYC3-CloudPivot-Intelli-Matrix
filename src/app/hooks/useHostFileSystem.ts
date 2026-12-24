@@ -26,9 +26,7 @@ import type { HostFileEntry, FileVersion } from "../types";
 //  File System Access API 类型扩展
 // ============================================================
 
-interface ExtendedFileSystemDirectoryHandle extends FileSystemDirectoryHandle {
-  entries(): AsyncIterableIterator<[string, FileSystemHandle]>;
-}
+// TS 6 的 lib.dom 已原生声明 FileSystemDirectoryHandle.entries()，无需再扩展接口
 
 interface ExtendedWindow extends Window {
   showDirectoryPicker?: (options?: { mode: string }) => Promise<FileSystemDirectoryHandle>;
@@ -148,7 +146,7 @@ async function readDirectory(
 ): Promise<HostFileEntry[]> {
   const entries: HostFileEntry[] = [];
 
-  for await (const [name, handle] of (dirHandle as ExtendedFileSystemDirectoryHandle).entries()) {
+  for await (const [name, handle] of dirHandle.entries()) {
     const entry: HostFileEntry = {
       id: genId(),
       name,
@@ -200,7 +198,7 @@ async function searchInDirectory(
   if (results.length >= maxResults || depth > maxDepth) { return; }
   const lq = query.toLowerCase();
 
-  for await (const [name, handle] of (dirHandle as ExtendedFileSystemDirectoryHandle).entries()) {
+  for await (const [name, handle] of dirHandle.entries()) {
     if (results.length >= maxResults) { break; }
 
     const path = `${parentPath}/${name}`;

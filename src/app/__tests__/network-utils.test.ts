@@ -232,7 +232,7 @@ describe("network-utils", () => {
           CLOSED: 3 as const,
         };
         queueMicrotask(() => {
-          if (ws.onerror) { ws.onerror(new Event("error")); }
+          if (ws.onerror) { ws.onerror.call(ws as unknown as WebSocket, new Event("error")); }
         });
         return ws as unknown as WebSocket;
       });
