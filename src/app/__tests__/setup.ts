@@ -24,6 +24,7 @@ class MockResizeObserver implements ResizeObserver {
 class MockIntersectionObserver implements IntersectionObserver {
   readonly root: Document | Element | null = null;
   readonly rootMargin: string = "";
+  readonly scrollMargin: string = "";
   readonly thresholds: ReadonlyArray<number> = [];
   constructor() { }
   observe() { }
